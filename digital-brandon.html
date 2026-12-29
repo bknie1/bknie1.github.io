@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Brandon</title>
+<style>
+  :root {
+    --bg: #161513;
+    --ink: #e8e6e1;
+    --muted: #98968f;
+    --accent: #e0764a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f6f3;
+      --ink: #1c1c1a;
+      --muted: #6b6a66;
+      --accent: #b3552e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 2rem 1.25rem;
+  }
+  main { max-width: 32rem; width: 100%; }
+  h1 { font-size: 1.8rem; margin: 0 0 0.25rem; letter-spacing: -0.02em; }
+  p { color: var(--muted); margin: 0 0 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Digital Brandon</h1>
+  <p>A voice agent that sounds like me. It is not me, and what it says is its own.</p>
+  <p>Press the call button in the corner and allow the microphone to talk to it.</p>
+</main>
+
+<elevenlabs-convai agent-id="agent_8001mazfprjxfgpv9z0k187ncnf2"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
