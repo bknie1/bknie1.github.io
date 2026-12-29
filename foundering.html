@@ -4,107 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foundering</title>
+<meta name="description" content="Walk the RMS Titanic from end to end on the evening of 14 April 1912, then try to get off her that night. A game in beta for Windows.">
+<meta property="og:title" content="Foundering">
+<meta property="og:description" content="Walk the RMS Titanic on the evening of 14 April 1912, then try to get off her that night.">
+<meta property="og:image" content="https://bknie1.github.io/assets/foundering/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Foundering's own dark ocean theme, distinct from the site's earthy hub */
-    --bg: #10131a;
-    --ink: #e8e6e1;
-    --muted: #98a0ad;
-    --card: #171b24;
-    --edge: #2a303c;
-    --accent: #4aa3e0;
+    color-scheme: dark;
+    --night: #0b111b; --deep: #0f1826; --line: #2c3a4d; --cream: #ece5d3; --soft: #a9b2bf; --brass: #d8b468;
+    --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+    --text: "Libre Caslon Text", Georgia, serif;
+    --gutter: clamp(1.1rem, 4vw, 2.5rem);
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--bg); color: var(--ink);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-    padding: 2.5rem 1.25rem;
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--cream); font: 400 1rem/1.7 var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: var(--brass); text-underline-offset: 0.2em; }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding-inline: var(--gutter); }
+
+  .hero { position: relative; min-height: min(92vh, 52rem); display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+    padding: 1.4rem var(--gutter) 2.6rem; background: linear-gradient(rgba(11,17,27,0) 78%, var(--night)), url("assets/foundering/hero.jpg") 50% 78% / cover no-repeat var(--night); }
+  .back { align-self: flex-start; color: var(--cream); font-size: 0.9rem; }
+  .hero h1 { font: 400 clamp(2.7rem, 10vw, 7rem)/1 var(--display); letter-spacing: 0.14em; margin: 0 -0.14em 0.9rem 0; text-transform: uppercase; }
+  .hero .lead { font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.6; max-width: 34rem; margin: 0 auto; text-wrap: balance; }
+  .name { margin: clamp(1.5rem, 5vh, 3.5rem) 0 auto; }
+  .get { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+  .button { display: inline-block; padding: 0.95rem 1.9rem; background: var(--brass); color: #14100a; font-weight: 700; text-decoration: none; border: 1px solid var(--brass); }
+  .button:hover { background: #ecca82; }
+  .small { color: var(--soft); font-size: 0.86rem; margin: 0; }
+  .hero .small { color: var(--cream); }
+
+  section { padding-block: clamp(2.8rem, 7vw, 5rem); }
+  h2 { font: 400 clamp(1.9rem, 4.4vw, 2.9rem)/1.15 var(--display); margin: 0 0 1.4rem; text-wrap: balance; }
+  p { margin: 0 0 1.1rem; max-width: 40rem; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; }
+  .gallery .wide { grid-column: 1 / -1; }
+  figure { margin: 0; }
+  figure a { display: block; overflow: hidden; background: var(--deep); }
+  figure img { display: block; width: 100%; height: auto; }
+  figure a:hover img { filter: brightness(1.1); }
+  figcaption { font-style: italic; color: var(--soft); font-size: 0.93rem; padding-top: 0.5rem; }
+
+  .card { background: var(--cream); color: #1d2430; }
+  .card h2 { color: #17202e; }
+  .card dl { margin: 0; border-top: 3px double #8d7a4c; }
+  .card dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.2rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid #c9bd9d; }
+  .card dt { font: 400 1.5rem/1.25 var(--display); }
+  .card dd { margin: 0; max-width: 40rem; }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 3rem; }
+  .two h3 { font: 700 1.05rem/1.4 var(--text); color: var(--brass); margin: 0 0 0.35rem; }
+  .two p { margin: 0; }
+
+  .downloads { border-top: 1px solid var(--line); }
+  .downloads ul { list-style: none; margin: 0 0 1.4rem; padding: 0; max-width: 46rem; }
+  .downloads li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .downloads li a { font-size: 1.1rem; }
+  .downloads li span { display: block; color: var(--soft); font-size: 0.93rem; }
+
+  .log > summary { font: 400 clamp(1.5rem, 3.4vw, 2.1rem)/1.2 var(--display); }
+  summary { cursor: pointer; padding: 1rem 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--brass); font: 400 1.6rem/1 var(--text); }
+  details[open] > summary::after { content: "\2212"; }
+  summary:hover { color: var(--brass); }
+  .log { border-block: 1px solid var(--line); }
+  .log details { border-top: 1px solid var(--line); }
+  .log details summary { font-size: 1.1rem; }
+  .notes { padding-bottom: 1.4rem; font-size: 0.95rem; }
+  .notes ul { margin: 0; padding-left: 1.1rem; max-width: 46rem; }
+  .notes li { margin-bottom: 0.7rem; }
+  .notes li::marker { color: var(--brass); }
+  .notes b { color: #fff8e6; }
+  footer { padding-block: 2rem 3rem; color: var(--soft); }
+
+  @media (max-width: 44rem) {
+    .gallery, .two { grid-template-columns: minmax(0, 1fr); }
+    .card dl div { grid-template-columns: minmax(0, 1fr); }
+    .hero { background-position: 62% 100%; }
+    .hero h1 { letter-spacing: 0.06em; margin-right: -0.06em; }
   }
-  main { max-width: 36rem; width: 100%; }
-  .kicker { color: var(--accent); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; margin: 0 0 0.4rem; }
-  h1 { font-size: 2.4rem; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
-  p.lead { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.05rem; }
-  p { margin: 0 0 1.1rem; }
-  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 1.8rem 0 0.7rem; }
-  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-  li { padding: 0.7rem 0.9rem; background: var(--card); border: 1px solid var(--edge); border-radius: 10px; font-size: 0.94rem; }
-  li b { color: var(--accent); }
-  .cta { display: inline-block; margin-top: 1.8rem; margin-right: 0.6rem; padding: 0.7rem 1.2rem; background: var(--accent); color: #fff; border-radius: 10px; text-decoration: none; font-weight: 700; }
-  .cta.secondary { background: transparent; color: var(--accent); border: 1px solid var(--edge); }
-  .note { color: var(--muted); font-size: 0.82rem; margin-top: 0.8rem; }
-  footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; }
-  footer a, .backlink { color: var(--accent); text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<header class="hero">
+  <a class="back" href="./">&larr; bknie1</a>
+  <div class="name">
+    <h1>Foundering</h1>
+    <p class="lead">Walk the RMS Titanic from end to end on the evening of 14 April 1912. Then try to get off her that night.</p>
+  </div>
+  <div class="get">
+    <a class="button" href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.26-beta/Foundering-beta-v0.1.26-win64.zip">Download the Windows beta (v0.1.26)</a>
+    <p class="small">Free, about 460 MB. <a href="#downloads">macOS and Linux</a></p>
+  </div>
+</header>
 <main>
-  <p class="kicker">Windows beta v0.1.26 &middot; Godot 4 / C#</p>
-  <h1>Foundering</h1>
-  <p class="lead">A roguelite escape from a sinking ocean liner. You start deep in the
-  flooding hull and climb toward the boats, cold, short of breath and low on light, meeting
-  the people still aboard along the way, before the water, the pressure behind the
-  watertight doors, or the ship herself finish you.</p>
+  <section class="wrap">
+    <h2>The whole ship, at her true size</h2>
+    <p>She is 269 metres long and you can walk all of it, from the boiler rooms to the boat deck. You can talk to the people aboard, open her doors, press her light switches and speak to the bridge by voice pipe.</p>
+    <p>At twenty to twelve she strikes the ice. She stays afloat for two hours and forty minutes.</p>
+    <div class="gallery">
+      <figure class="wide"><a href="assets/foundering/grand-staircase.jpg"><img src="assets/foundering/grand-staircase.jpg" width="1600" height="900" loading="lazy" alt="The first-class staircase with its carved rails and tiled floor"></a><figcaption>The Grand Staircase, A deck</figcaption></figure>
+      <figure><a href="assets/foundering/lounge.jpg"><img src="assets/foundering/lounge.jpg" width="1600" height="900" loading="lazy" alt="Passengers in an oak-panelled lounge with green sofas"></a><figcaption>The first-class lounge</figcaption></figure>
+      <figure><a href="assets/foundering/smoking-room.jpg"><img src="assets/foundering/smoking-room.jpg" width="1600" height="900" loading="lazy" alt="Men at a card table in a mahogany room with painted windows"></a><figcaption>The smoking room</figcaption></figure>
+      <figure><a href="assets/foundering/dining-saloon.jpg"><img src="assets/foundering/dining-saloon.jpg" width="1600" height="900" loading="lazy" alt="A white saloon with a patterned carpet and a sideboard"></a><figcaption>The first-class dining saloon</figcaption></figure>
+      <figure><a href="assets/foundering/scotland-road.jpg"><img src="assets/foundering/scotland-road.jpg" width="1600" height="900" loading="lazy" alt="A long white passage with a wooden floor"></a><figcaption>Scotland Road, E deck</figcaption></figure>
+      <figure><a href="assets/foundering/boat-deck.jpg"><img src="assets/foundering/boat-deck.jpg" width="1600" height="900" loading="lazy" alt="Deck chairs along the boat deck under a blue sky"></a><figcaption>The boat deck by day</figcaption></figure>
+      <figure><a href="assets/foundering/grand-staircase-night.jpg"><img src="assets/foundering/grand-staircase-night.jpg" width="1600" height="900" loading="lazy" alt="The staircase lit by its lamps"></a><figcaption>The staircase by lamplight</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:1.4rem">These pictures are from the build now being worked on. The beta you can download today looks a little different.</p>
+  </section>
 
-  <p>She goes down over hours, not minutes: a climb, not a sprint. A clock counts toward
-  2:20&nbsp;AM, and the water tells you how far under she has gone. You are alone in the
-  wet and the dark until you are not.</p>
+  <section class="card">
+    <div class="wrap">
+      <h2>Ways to play</h2>
+      <dl>
+        <div><dt>Calm Waters</dt><dd>Nothing has happened to her yet. Go where you please, and speak to the passengers and crew who were really aboard.</dd></div>
+        <div><dt>1912</dt><dd>The night of the sinking, in the time it took. You start far below and have to find your way up to a boat.</dd></div>
+        <div><dt>Voyage</dt><dd>A different ship each time, in ten sections. You climb, hold your deck or go deeper while the water rises behind you.</dd></div>
+        <div><dt>Endless</dt><dd>The same climb with no end to it. See how far you can get.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <h2>Ways to play</h2>
-  <ul>
-    <li><b>Voyage</b> -- the roguelite. A branching run through ten distinct sections of
-    the ship; at every exit you choose to climb toward the surface, hold the deck and head
-    aft, or descend deeper, while the flood persists and worsens. A cross-section between
-    levels shows where you are.</li>
-    <li><b>Endless</b> -- the same climb, without end; keep going as long as you can.</li>
-    <li><b>Historical</b> -- the real ships, at their real size, at the speed it really
-    happened. <b>1912</b>: two hours and forty minutes, and a long climb. <b>1915</b>: eighteen
-    minutes, and a list so steep half the boats will not launch. <b>1916</b>: a ship built to
-    survive this, going down in fifty-five minutes because somebody left the portholes open.</li>
-    <li><b>Calm Waters</b> -- the same ships, before any of it. Nothing sinks. Walk two
-    hundred and sixty metres of liner, and talk to the people who were really aboard.</li>
-    <li><b>Tutorial</b> -- learn the ropes at your own pace.</li>
-  </ul>
+  <section class="wrap">
+    <h2>What you will find aboard</h2>
+    <div class="two">
+      <div><h3>Water that finds its own level</h3><p>The sea fills the lowest rooms first. Open the wrong door and it comes through at you. Shut the right one and you have bought some time.</p></div>
+      <div><h3>Your own two hands</h3><p>The mouse is your arm. You swing it to strike, turn a key, slide a bolt or pull an oar. If you would rather press E, that works as well.</p></div>
+      <div><h3>People with something to say</h3><p>Officers, stewards and passengers of every class speak aloud, in the voices of their own countries.</p></div>
+      <div><h3>Things that have weight</h3><p>When she lists, the glasses go first and then the chairs. The heavy pieces go last, and you should not be below them.</p></div>
+    </div>
+  </section>
 
-  <h2>Who you can be</h2>
-  <ul>
-    <li><b>Steerage Passenger</b> -- start low, climb, reach a boat. The pure escape.</li>
-    <li><b>Ship's Officer</b> -- your authority forces locked doors, but you cannot leave
-    until you have seen enough souls to safety.</li>
-    <li><b>Stoker</b> -- at home in the machinery everyone else is frightened of. Fire the
-    furnace, hold the power, and outrun a breach the others cannot.</li>
-  </ul>
-  <p>There are more, found only by playing. How many, and who they are, is not written down
-  here.</p>
+  <section class="downloads" id="downloads">
+    <div class="wrap">
+      <h2>Downloads</h2>
+      <ul>
+        <li><a href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.26-beta/Foundering-beta-v0.1.26-win64.zip">Windows, Beta (v0.1.26)</a><span>Unzip it and run Foundering.exe. Windows may warn you about an unsigned app: choose More info, then Run anyway.</span></li>
+        <li><a href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.20-alpha/Foundering-alpha-v0.1.20-macos.dmg">macOS, v0.1.20</a><span>An older build, from before the ship you see here. Open the .dmg and drag Foundering to Applications. The first time, right-click it and choose Open.</span></li>
+        <li><a href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.25-alpha/Foundering-alpha-v0.1.25-linux64.zip">Linux, v0.1.25</a><span>Also an older build. Unzip it and run ./Foundering.x86_64.</span></li>
+      </ul>
+      <p><b>This is a beta, and it is not finished.</b> In v0.1.26nobody loads or lowers the lifeboats on the night, and she does not break in two; the lift and one flight of the Grand Staircase do not carry you all the way; people still walk the old plan of the ship and now and then pass through a wall of hers; the Marconi set cannot be worked and the band takes no requests; most of her hull is not drawn when you look from a lifeboat; some rooms run below sixty frames a second; the game can crash as it closes; a headset has never been worn; a cruise with friends has not been tried since these changes.</p>
+      <p class="small"><a href="https://github.com/bknie1/foundering-releases/releases">All releases</a></p>
+    </div>
+  </section>
 
-  <h2>What she carries</h2>
-  <ul>
-    <li><b>Real water</b> -- a communicating-vessels flood that settles into the lowest
-    rooms first; open a door and the sea rushes through, or pile furniture in a hatch to dam it
-    and buy time.</li>
-    <li><b>The ship as a machine</b> -- power is a network of circuits; a flooding wing goes
-    dark on its own, and you can reroute a dry wing's power to a drowned one, or triage a
-    failing generator as she goes under.</li>
-    <li><b>An AI storyteller</b> -- a Narrator paces your run and reacts to how you play.
-    There is the honest Sea, and there are others, each a personality you can lean into or
-    fight, and most of them you have to earn. Their names are not listed here.</li>
-    <li><b>Belief and denial</b> -- keep your nerve and lead calm souls and the ship feels
-    and behaves warmer and slower; let panic in and the cold comes with it.</li>
-    <li><b>A physical, buoyant world</b> -- furniture lifts and drifts as a room floods; grab,
-    carry, and shove it, and brace when the ship lurches and flings everything loose.</li>
-    <li><b>A survival web</b> -- the freezing water drains your warmth and the cold can kill
-    you, not just drowning; duck into boiler-room heat, or drink to hold off the chill.</li>
-    <li><b>A whole ship to play in</b> -- she was built for a crossing, not for you, and
-    almost every room still remembers what it was for. Machinery, instruments, games, and the
-    odd door that has no business being where it is. Find out what they do.</li>
-    <li><b>Runs that recombine</b> -- seeded, always-solvable levels, shareable seeds,
-    leaderboards, and things to find that are not listed here, plus early drop-in co-op
-    with friends.</li>
-  </ul>
-
-  <h2>New in v0.1.26</h2>
-  <p><b>This is a beta, and it is not finished.</b> What does not work yet is listed below.</p>
+  <section class="wrap" style="padding-top:0">
+    <details class="log">
+      <summary>What has changed</summary>
+      <details open>
+        <summary>v0.1.26</summary>
+        <div class="notes">
+  <p><b>This is a beta, and it is not finished.</b> What does not work yet is written under Downloads.</p>
   <p>This is the Titanic, and only the Titanic. The Lusitania and the Britannic are off the
   menu until they can be given the same care.</p>
   <ul>
@@ -133,15 +191,11 @@
     the forward hold.</li>
     <li><b>Children are aboard,</b> and nothing you can do will hurt one.</li>
   </ul>
-  <p class="note"><b>Not finished:</b> nobody loads or lowers the lifeboats on the night, and she
-  does not break in two; the lift and one flight of the Grand Staircase do not carry you all the
-  way; people still walk the old plan of the ship and now and then pass through a wall of hers;
-  the Marconi set cannot be worked and the band takes no requests; most of her hull is not drawn
-  when you look from a lifeboat; some rooms run below sixty frames a second; the game can crash
-  as it closes; a headset has never been worn; a cruise with friends has not been tried since
-  these changes.</p>
-
-  <h2>New in v0.1.25</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.25</summary>
+        <div class="notes">
   <ul>
     <li><b>Her lean bites underfoot.</b> You feel her heel and trim: walking up the slope is
     slower and down it faster, and past about ten degrees the deck sheds you, a slide you
@@ -160,8 +214,11 @@
     pinch of the bow and machinery sized by the rectangle rather than the hull; both fixed.
     A flight of stairs whose rooms barely overlap gets an honest ladder.</li>
   </ul>
-
-  <h2>New in v0.1.24</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.24</summary>
+        <div class="notes">
   <ul>
     <li><b>The water rushes.</b> A breached room has a spout of sea off her side at the
     height it stands outside, spray flying off it and a roar to go with it, and all of it
@@ -198,8 +255,11 @@
     wall; the walker that checks every ship reports all three walked end to end with no
     faults.</li>
   </ul>
-
-  <h2>New in v0.1.23</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.23</summary>
+        <div class="notes">
   <ul>
     <li><b>The ship has people in it.</b> A crowd of a few hundred by class, in the rooms
     their class used, and 126 people with something to say. Forty-seven of them were
@@ -225,8 +285,11 @@
     the breath, the Fixer buys past a puzzle door, the Thief picks locks, the Lost Child
     is never fought, the Musician's calm goes with him.</li>
   </ul>
-
-  <h2>New in v0.1.22</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.22</summary>
+        <div class="notes">
   <ul>
     <li><b>Nothing hangs over her side.</b> The plating was drawn from the rooms of one
     deck. A deck with few rooms got a thin hull, and the ordinary staterooms above it
@@ -247,8 +310,11 @@
     <li><b>A thrown thing lands with a wooden thud.</b> The old sound was a hatch closing.
     It is on the hatches now.</li>
   </ul>
-
-  <h2>New in v0.1.21</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.21</summary>
+        <div class="notes">
   <ul>
     <li><b>She goes down by the head.</b> Water forward puts her bow down and lifts her
     stern, and the list across her is a separate thing that can happen at the same time.
@@ -261,14 +327,14 @@
     rises into view as it comes up to meet you.</li>
     <li><b>She has a house on her.</b> Every room on the upper decks reached her side, so
     the superstructure read as hull with windows cut in it. The deckhouses are inset and
-    the promenade runs outboard of them &mdash; a rail on the sea side to look over, a
+    the promenade runs outboard of them, a rail on the sea side to look over, a
     wall on the side that backs onto the house. Nothing hangs over her side any more.</li>
     <li><b>Doors are the width of what they are for.</b> Every door aboard was 2.2 m, a
     barn door. A cabin door is 0.9 m now, a watertight door wider because it has to pass
     a stretcher, and the public rooms get the double doors they really had. Heavy things
     are heavy, too: a made-up berth is eighty kilos and you are not shifting it alone.</li>
     <li><b>The lights are not all one lamp.</b> An alleyway gets a bulkhead lamp, a cabin
-    one fitting, the public rooms chandeliers &mdash; all warm, and dim the way 1912
+    one fitting, the public rooms chandeliers, all warm, and dim the way 1912
     filaments were. Cabins nobody is in start dark, with a brass switch inside the door
     that throws. If her power has gone it still clicks and tells you nothing came on.</li>
     <li><b>The working parts of the ship are aboard her.</b> The bridge has the wheel,
@@ -276,7 +342,7 @@
     triple-expansion engines and the turbine that drove the centre screw. You cannot move
     them. You can look at them, and they tell you what they did. The boilers are the size
     boilers were, and somebody is finally playing at the band stand.</li>
-    <li><b>She has a whistle, and it is Olympic's</b> &mdash; same builder, same
+    <li><b>She has a whistle, and it is Olympic's</b>, same builder, same
     specification, and Olympic's survived where hers did not. Doors sound like doors and
     hatches like hatches, stoking sounds like coal going into a firebox, and water
     underfoot is its own sound rather than a dry footstep turned up: it is how you know
@@ -285,18 +351,24 @@
     dashboard of map and kit, the mouse is yours again unless you are actually aiming
     something, and you can tell which way you are facing. Room notices stopped nagging.</li>
   </ul>
-
-  <h2>New in v0.1.20</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.20</summary>
+        <div class="notes">
   <ul>
     <li><b>Every room of Titanic, walked.</b> The headless walker crosses all 453 rooms of
     the hub ship from the room beside each, every flight climbed and descended, with no
-    faults -- and that walk now gates every release again. Along the way: a body in a
+    faults, and that walk now gates every release again. Along the way: a body in a
     doorway seam no longer falls two decks; furniture stays out of corridors, doorways
     and the step-off at the head of every flight; the Second-Class Staircase and the
     E-deck entrance are clear.</li>
   </ul>
-
-  <h2>New in v0.1.19</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.19</summary>
+        <div class="notes">
   <ul>
     <li><b>Titanic at her true scale.</b> The arrangement plans are framed at 36 inches
     through the midbody, not 24; the whole midship was packed a third too tight, and the
@@ -306,15 +378,18 @@
     <li><b>The Grand Staircase as she had it.</b> One well, the same column of the ship from
     D deck to the dome, transcribed from the plans; in it the fanned central flight up to
     the landing, and the two side flights running port and starboard up to the deck
-    above -- on every deck. Walked from F deck to the boat deck and back down with
+    above, on every deck. Walked from F deck to the boat deck and back down with
     no faults, in the headless test that now gates every release.</li>
     <li>Passengers stand five foot eight, with some variety; the player too.</li>
   </ul>
-
-  <h2>New in v0.1.18</h2>
+        </div>
+      </details>
+      <details>
+        <summary>v0.1.18</summary>
+        <div class="notes">
   <ul>
-    <li><b>The ship is walkable.</b> The tall spaces -- the boiler rooms, the engine
-    room, the casings -- ran their walls a full deck up into the rooms above them,
+    <li><b>The ship is walkable.</b> The tall spaces, the boiler rooms, the engine
+    room, the casings, ran their walls a full deck up into the rooms above them,
     unseen and solid across the doorways. That was the threshold you could not cross with
     nothing to see. They stop at the deck now.</li>
     <li><b>The plans are checked against themselves</b> before a build ships: a door off
@@ -330,25 +405,17 @@
     run they talk to each other; now and then one of them tells a story. Nobody is named.</li>
     <li><b>Doors are yours to open.</b> Nothing swings open because you walked toward it,
     and a door will not close on anyone standing in it. The thing you are about to use
-    glows -- the thing itself. Hold the middle mouse button to look round; Home puts
+    glows, the thing itself. Hold the middle mouse button to look round; Home puts
     the camera back.</li>
     <li><b>And the rest:</b> chess takes your move after the house replies, and the pawns
     show their side; the pointer comes back when you pause; the load card knows which ship
     it is talking about; a song for making it out.</li>
   </ul>
-
-  <a class="cta" href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.26-beta/Foundering-beta-v0.1.26-win64.zip">Download the Windows beta (v0.1.26) &darr;</a>
-  <a class="cta secondary" href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.20-alpha/Foundering-alpha-v0.1.20-macos.dmg">Download for macOS (v0.1.20) &darr;</a>
-  <a class="cta secondary" href="https://github.com/bknie1/foundering-releases/releases/download/v0.1.25-alpha/Foundering-alpha-v0.1.25-linux64.zip">Download for Linux (v0.1.25) &darr;</a>
-  <p class="note"><b>Windows:</b> unzip and run <b>Foundering.exe</b>, no installer (Windows may warn about an unsigned
-  app: <em>More info &rarr; Run anyway</em>). &nbsp;<b>macOS:</b> open the .dmg and drag Foundering to Applications.
-  It is a universal build (Apple Silicon and Intel), signed but not notarised, so the first launch needs
-  <em>right-click &rarr; Open &rarr; Open</em> -- once only. The macOS and Linux builds are older ones
-  (v0.1.20 and v0.1.25), from before the ship herself went in; v0.1.26 is for Windows. &nbsp;<b>Linux:</b> unzip and run <b>./Foundering.x86_64</b> -- a
-  native build, no Wine needed. The Windows download is about 460 MB, since it carries the whole ship. Beta (v0.1.26): unfinished, and in active development;
-  the source repository is private for now. &nbsp;<a href="https://github.com/bknie1/foundering-releases/releases">All releases &rarr;</a></p>
-
-  <footer><a class="backlink" href="./">&larr; back to bknie1</a></footer>
+        </div>
+      </details>
+    </details>
+  </section>
 </main>
+<footer class="wrap"><a href="./">&larr; back to bknie1</a></footer>
 </body>
 </html>
