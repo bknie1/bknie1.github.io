@@ -403,23 +403,25 @@
       <div class="case-figure">
         <svg viewBox="0 0 360 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A kiosk client and an analytics consumer call a faceless REST API, which calls stored procedures; every request is written to an audit log">
           <g fill="var(--card)" stroke="var(--edge)">
-            <rect x="12" y="30" width="110" height="52" rx="10"/><rect x="12" y="140" width="110" height="52" rx="10"/>
+            <rect x="12" y="30" width="110" height="52" rx="10"/><rect x="12" y="140" width="110" height="60" rx="10"/>
             <rect x="238" y="80" width="110" height="64" rx="10"/>
           </g>
-          <rect x="130" y="68" width="100" height="88" rx="12" fill="var(--block)"/>
+          <rect x="126" y="64" width="108" height="96" rx="12" fill="var(--block)"/>
           <text x="67" y="52" text-anchor="middle" class="fig-label">Check-in kiosk</text>
           <text x="67" y="68" text-anchor="middle" class="fig-small">.NET MAUI, Blazor</text>
-          <text x="67" y="162" text-anchor="middle" class="fig-label">Advising metrics</text>
-          <text x="67" y="178" text-anchor="middle" class="fig-small">aggregate, per-advisor</text>
-          <text x="180" y="96" text-anchor="middle" class="fig-label" style="fill:var(--on-block)">REST API</text>
-          <text x="180" y="112" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">ASP.NET Core</text>
-          <text x="180" y="127" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">hashed keys, scopes</text>
-          <text x="180" y="142" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">request audit log</text>
+          <text x="67" y="161" text-anchor="middle" class="fig-label">Advising metrics</text>
+          <text x="67" y="176" text-anchor="middle" class="fig-small">aggregate,</text>
+          <text x="67" y="189" text-anchor="middle" class="fig-small">per-advisor</text>
+          <text x="180" y="90" text-anchor="middle" class="fig-label" style="fill:var(--on-block)">REST API</text>
+          <text x="180" y="106" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">ASP.NET Core</text>
+          <text x="180" y="120" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">hashed keys,</text>
+          <text x="180" y="133" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">scopes</text>
+          <text x="180" y="147" text-anchor="middle" class="fig-small" style="fill:var(--on-block)">request audit log</text>
           <text x="293" y="104" text-anchor="middle" class="fig-label">Stored procedures</text>
           <text x="293" y="120" text-anchor="middle" class="fig-small">SQL Server</text>
           <text x="293" y="134" text-anchor="middle" class="fig-small">no PII in URLs</text>
           <g stroke="var(--hot)" stroke-width="2" fill="none">
-            <path d="M122 56 L130 56 L130 90"/><path d="M122 166 L130 166 L130 134"/><line x1="230" y1="112" x2="238" y2="112"/>
+            <path d="M122 56 L126 56 L126 90"/><path d="M122 166 L126 166 L126 134"/><line x1="234" y1="112" x2="238" y2="112"/>
           </g>
           </svg>
         <p class="fig-caption">Prototype. Per-client hashed keys now, Entra ID client credentials planned for production; no student identifiers in URLs.</p>
