@@ -48,6 +48,27 @@
   figure a { display: block; overflow: hidden; background: var(--deep); }
   figure img { display: block; width: 100%; height: auto; }
   figure a:hover img { filter: brightness(1.1); }
+
+  .look { width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #06090f; color: var(--cream); overflow: hidden; }
+  .look[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .look::backdrop { background: #06090f; }
+  body.looking { overflow: hidden; }
+  .look button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .look svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 1.5; display: block; }
+  .look .top { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.6rem 0.4rem 1.2rem; }
+  .look .count { color: var(--soft); font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+  .look .shut, .look .turn { width: 3rem; height: 3rem; display: grid; place-items: center; }
+  .look button:hover { color: var(--brass); }
+  .look .stage { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; align-items: center; justify-items: center; min-height: 0; touch-action: pan-y pinch-zoom; }
+  .look .stage img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+  .look .shot { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; grid-template-rows: minmax(0, 1fr); }
+  .look .says { margin: 0; max-width: none; padding: 0.8rem 1.2rem; text-align: center; font-style: italic; }
+  .look .strip { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.4rem 1.2rem 1.1rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .look .strip button { flex: 0 0 6.4rem; opacity: 0.5; }
+  .look .strip button:first-child { margin-left: auto; } .look .strip button:last-child { margin-right: auto; }
+  .look .strip button:hover { opacity: 0.85; }
+  .look .strip button[aria-current] { opacity: 1; outline: 2px solid var(--brass); outline-offset: 2px; }
+  .look .strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   figcaption { font-style: italic; color: var(--soft); font-size: 0.93rem; padding-top: 0.5rem; }
 
   .card { background: var(--cream); color: #1d2430; }
@@ -112,6 +133,12 @@
     .hero { background-position: 62% 100%; }
     .hero h1 { letter-spacing: 0.06em; margin-right: -0.06em; }
   }
+  @media (max-width: 44rem) {
+    .look .stage { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .look .shot { grid-column: 1 / -1; grid-row: 1; } .look .turn { grid-row: 2; }
+    .look .strip button { flex-basis: 4.6rem; }
+  }
+  @media (max-height: 30rem) { .look .strip { display: none; } .look .says { padding-block: 0.4rem; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -487,6 +514,58 @@
   </section>
 </main>
 <footer class="wrap"><a href="./">&larr; back to bknie1</a></footer>
+<dialog class="look" id="look" aria-label="Pictures of the ship">
+  <div class="top"><span class="count" id="look-count"></span><button type="button" class="shut" id="look-shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="stage" id="look-stage">
+    <button type="button" class="turn" id="look-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <div class="shot"><img id="look-img" src="data:," alt="" draggable="false"></div>
+    <button type="button" class="turn" id="look-next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+  <p class="says" id="look-says" aria-live="polite"></p>
+  <div class="strip" id="look-strip"></div>
+</dialog>
+<script>
+(function () {
+  // The pictures at full size, one after another. Without this script, or in a browser without dialogs, each link still opens its picture.
+  var $ = function (id) { return document.getElementById(id); }, box = $('look'), links = [].slice.call(document.querySelectorAll('.gallery figure a')), at = 0, x0 = null, y0 = 0;
+  if (!box || !box.showModal || !links.length) return;
+  var thumbs = links.map(function (l, n) {
+    var b = document.createElement('button'), m = document.createElement('img'), words = l.parentNode.querySelector('figcaption').textContent;
+    b.type = 'button'; b.setAttribute('aria-label', words); m.alt = ''; b.appendChild(m);
+    b.addEventListener('click', function () { show(n); }); $('look-strip').appendChild(b); return b;
+  });
+  function show(n) {
+    at = (n + links.length) % links.length; var l = links[at], small = l.querySelector('img');
+    $('look-img').src = l.href; $('look-img').alt = small.alt; $('look-says').textContent = l.parentNode.querySelector('figcaption').textContent; $('look-count').textContent = (at + 1) + ' of ' + links.length;
+    thumbs.forEach(function (b, k) { if (k === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var s = $('look-strip'), t = thumbs[at]; s.scrollLeft = t.offsetLeft - s.offsetLeft - (s.clientWidth - t.offsetWidth) / 2;
+    [at + 1, at - 1].forEach(function (k) { new Image().src = links[(k + links.length) % links.length].href; });
+  }
+  links.forEach(function (l, n) {
+    l.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault(); thumbs.forEach(function (b, k) { b.firstChild.src = links[k].href; });
+      document.body.classList.add('looking'); box.showModal(); show(n);
+    });
+  });
+  $('look-prev').addEventListener('click', function () { show(at - 1); });
+  $('look-next').addEventListener('click', function () { show(at + 1); });
+  $('look-shut').addEventListener('click', function () { box.close(); });
+  box.addEventListener('close', function () { document.body.classList.remove('looking'); links[at].focus({ preventScroll: true }); links[at].scrollIntoView({ block: 'nearest', behavior: 'auto' }); });
+  box.addEventListener('keydown', function (e) {
+    var to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: links.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); show(to); }
+  });
+  var stage = $('look-stage');
+  stage.addEventListener('click', function (e) { if (e.target === stage || e.target.classList.contains('shot')) box.close(); });
+  stage.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); }, a = $('audio'), rows = [].slice.call(document.querySelectorAll('#book button')), i = 0, held = false;
