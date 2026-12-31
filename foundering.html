@@ -107,6 +107,7 @@
   .notes li::marker { color: var(--brass); }
   .notes b { color: #fff8e6; }
   footer { padding-block: 2rem 3rem; color: var(--soft); }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; }
 
   .band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
   .player { position: sticky; top: 1.5rem; }
@@ -557,7 +558,7 @@
     </details>
   </section>
 </main>
-<footer class="wrap"><a href="./">&larr; back to bknie1</a></footer>
+<footer class="wrap foot-row"><a href="./">&larr; back to bknie1</a><a href="https://buymeacoffee.com/bknie1" rel="noopener">Buy me a coffee</a></footer>
 <dialog class="look" id="look" aria-label="Pictures of the ship">
   <div class="top"><span class="count" id="look-count"></span><button type="button" class="shut" id="look-shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div class="stage" id="look-stage">
