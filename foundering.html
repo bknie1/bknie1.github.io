@@ -123,7 +123,11 @@
   .along { display: grid; grid-template-columns: 2.8rem 1fr 2.8rem; align-items: center; gap: 0.6rem; margin-top: 1.1rem; font-size: 0.86rem; font-variant-numeric: tabular-nums; max-width: 24rem; }
   .along span:last-child { text-align: right; }
   .along input { width: 100%; accent-color: #17202e; margin: 0; cursor: pointer; }
-  .book { list-style: none; margin: 0; padding: 0; border-top: 3px double #8d7a4c; }
+  .book { position: relative; max-height: min(40rem, 82vh); overflow-y: auto; scrollbar-gutter: stable; scrollbar-color: #8d7a4c transparent; border-block: 3px double #8d7a4c; }
+  .book h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 0.7rem 0.6rem 0.45rem; background: var(--cream); border-bottom: 1px solid #8d7a4c; }
+  .book ol { list-style: none; margin: 0; padding: 0; }
+  .book button:focus-visible { outline-offset: -3px; } .book button { scroll-margin-top: 3rem; }
+  .owed { margin-top: 1rem; font-size: 0.9rem; } .owed summary { cursor: pointer; } .owed ul { padding-left: 1.1rem; margin: 0; } .owed li { border: 0; margin-bottom: 0.4rem; } .owed a { color: inherit; }
   .book li { border-bottom: 1px solid #c9bd9d; }
   .book button { width: 100%; display: grid; grid-template-columns: 1.8rem 1fr auto; gap: 0.8rem; align-items: baseline; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0.7rem 0.6rem; cursor: pointer; }
   .book button:hover { background: #e0d5b6; }
@@ -216,8 +220,8 @@
   <section class="card band" id="band">
     <div class="wrap">
       <div class="player">
-        <h2>Music by the band</h2>
-        <p>These are pieces of her day, set for two violins, cello, double bass and piano and recorded for the game. You will hear many of them aboard. The last is a piano piece by Chopin.</p>
+        <h2>Music aboard</h2>
+        <p>These 89 pieces of her day and before it were recorded for the game. The band has two violins, a cello, a double bass and a piano. The rest are for one player: a piano, a guitar or a fiddle.</p>
         <p class="now" id="now" aria-live="polite">Salut d’amour</p>
         <p class="by" id="by">Edward Elgar</p>
         <div class="keys">
@@ -228,25 +232,121 @@
         <div class="along"><span id="at">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Place in the piece"><span id="end">3:02</span></div>
         <audio id="audio" preload="none"></audio>
       </div>
-      <ol class="book" id="book">
-          <li><button type="button" data-src="assets/foundering/band/salut-damour.mp3"><span class="no">1</span><span class="piece">Salut d’amour<i>Edward Elgar</i></span><span class="len">3:08</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/blue-danube.mp3"><span class="no">2</span><span class="piece">The Blue Danube<i>Johann Strauss II</i></span><span class="len">11:06</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/merry-widow.mp3"><span class="no">3</span><span class="piece">The Merry Widow waltz<i>Franz Lehár</i></span><span class="len">1:50</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/barcarolle.mp3"><span class="no">4</span><span class="piece">Barcarolle, from The Tales of Hoffmann<i>Jacques Offenbach</i></span><span class="len">2:12</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/cavalleria-intermezzo.mp3"><span class="no">5</span><span class="piece">Intermezzo, from Cavalleria rusticana<i>Pietro Mascagni</i></span><span class="len">2:43</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/glow-worm.mp3"><span class="no">6</span><span class="piece">The Glow-Worm<i>Paul Lincke</i></span><span class="len">7:15</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/in-the-shadows.mp3"><span class="no">7</span><span class="piece">In the Shadows<i>Herman Finck</i></span><span class="len">6:25</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/beautiful-doll.mp3"><span class="no">8</span><span class="piece">Oh, You Beautiful Doll<i>Nat D. Ayer</i></span><span class="len">5:11</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/skaters-waltz.mp3"><span class="no">9</span><span class="piece">The Skaters’ Waltz<i>Emil Waldteufel</i></span><span class="len">10:12</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/barber-of-seville.mp3"><span class="no">10</span><span class="piece">Overture to The Barber of Seville<i>Gioachino Rossini</i></span><span class="len">8:37</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/humoresque.mp3"><span class="no">11</span><span class="piece">Humoresque<i>Antonín Dvořák</i></span><span class="len">1:53</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/nearer-my-god-horbury.mp3"><span class="no">12</span><span class="piece">Nearer, My God, to Thee (Horbury)<i>John Bacchus Dykes</i></span><span class="len">1:40</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/nearer-my-god-bethany.mp3"><span class="no">13</span><span class="piece">Nearer, My God, to Thee (Bethany)<i>Lowell Mason</i></span><span class="len">2:46</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/lead-kindly-light.mp3"><span class="no">14</span><span class="piece">Lead, Kindly Light<i>John Bacchus Dykes</i></span><span class="len">1:41</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/abide-with-me.mp3"><span class="no">15</span><span class="piece">Abide with Me<i>William Henry Monk</i></span><span class="len">3:10</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/eternal-father.mp3"><span class="no">16</span><span class="piece">Eternal Father, Strong to Save<i>John Bacchus Dykes</i></span><span class="len">1:51</span></button></li>
-          <li><button type="button" data-src="assets/foundering/band/nocturne.mp3"><span class="no">17</span><span class="piece">Nocturne in E flat<i>Frédéric Chopin</i></span><span class="len">3:54</span></button></li>
-      </ol>
+      <div class="shelf">
+        <div class="book" id="book" role="group" aria-label="The pieces">
+          <h3>The band</h3>
+          <ol start="1">
+            <li><button type="button" data-src="assets/foundering/band/salut-damour.mp3"><span class="no">1</span><span class="piece">Salut d’amour<i>Edward Elgar</i></span><span class="len">3:08</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/blue-danube.mp3"><span class="no">2</span><span class="piece">The Blue Danube<i>Johann Strauss II</i></span><span class="len">11:06</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/merry-widow.mp3"><span class="no">3</span><span class="piece">The Merry Widow waltz<i>Franz Lehár</i></span><span class="len">1:50</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/barcarolle.mp3"><span class="no">4</span><span class="piece">Barcarolle, from The Tales of Hoffmann<i>Jacques Offenbach</i></span><span class="len">2:12</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/cavalleria-intermezzo.mp3"><span class="no">5</span><span class="piece">Intermezzo, from Cavalleria rusticana<i>Pietro Mascagni</i></span><span class="len">2:43</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/glow-worm.mp3"><span class="no">6</span><span class="piece">The Glow-Worm<i>Paul Lincke</i></span><span class="len">7:15</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/in-the-shadows.mp3"><span class="no">7</span><span class="piece">In the Shadows<i>Herman Finck</i></span><span class="len">6:25</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/beautiful-doll.mp3"><span class="no">8</span><span class="piece">Oh, You Beautiful Doll<i>Nat D. Ayer</i></span><span class="len">5:11</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/skaters-waltz.mp3"><span class="no">9</span><span class="piece">The Skaters’ Waltz<i>Emil Waldteufel</i></span><span class="len">10:12</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/barber-of-seville.mp3"><span class="no">10</span><span class="piece">Overture to The Barber of Seville<i>Gioachino Rossini</i></span><span class="len">8:37</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/humoresque.mp3"><span class="no">11</span><span class="piece">Humoresque<i>Antonín Dvořák</i></span><span class="len">1:53</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/angels-serenade.mp3"><span class="no">12</span><span class="piece">Angel’s Serenade<i>Gaetano Braga</i></span><span class="len">4:02</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/anvil-chorus.mp3"><span class="no">13</span><span class="piece">Anvil Chorus, from Il trovatore<i>Giuseppe Verdi</i></span><span class="len">2:37</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/ave-maria.mp3"><span class="no">14</span><span class="piece">Ave Maria<i>Charles Gounod, over a prelude by Bach</i></span><span class="len">4:33</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/casse-noisette-march.mp3"><span class="no">15</span><span class="piece">March, from Casse-Noisette<i>Pyotr Ilyich Tchaikovsky</i></span><span class="len">2:41</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/waltz-of-the-flowers.mp3"><span class="no">16</span><span class="piece">Waltz of the Flowers, from Casse-Noisette<i>Pyotr Ilyich Tchaikovsky</i></span><span class="len">7:44</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/double-eagle.mp3"><span class="no">17</span><span class="piece">Under the Double Eagle<i>Josef Franz Wagner</i></span><span class="len">3:38</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/druids-prayer.mp3"><span class="no">18</span><span class="piece">The Druid’s Prayer<i>Gordon Davson</i></span><span class="len">5:32</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/el-capitan.mp3"><span class="no">19</span><span class="piece">El Capitan<i>John Philip Sousa</i></span><span class="len">2:23</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/entry-of-the-gladiators.mp3"><span class="no">20</span><span class="piece">Entry of the Gladiators<i>Julius Fučík</i></span><span class="len">3:31</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/flower-song.mp3"><span class="no">21</span><span class="piece">Flower Song<i>Gustav Lange</i></span><span class="len">3:09</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/gazza-ladra.mp3"><span class="no">22</span><span class="piece">Overture to La gazza ladra<i>Gioachino Rossini</i></span><span class="len">6:44</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/gold-and-silver.mp3"><span class="no">23</span><span class="piece">Gold and Silver, waltz<i>Franz Lehár</i></span><span class="len">9:00</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/hands-across-the-sea.mp3"><span class="no">24</span><span class="piece">Hands Across the Sea<i>John Philip Sousa</i></span><span class="len">2:50</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/hungarian-dance-5.mp3"><span class="no">25</span><span class="piece">Hungarian Dance No. 5<i>Johannes Brahms</i></span><span class="len">1:54</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/i-love-thee.mp3"><span class="no">26</span><span class="piece">I Love Thee<i>Edvard Grieg</i></span><span class="len">1:55</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/kwang-hsu.mp3"><span class="no">27</span><span class="piece">Kwang Hsu<i>Paul Lincke</i></span><span class="len">4:24</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/la-paloma.mp3"><span class="no">28</span><span class="piece">La Paloma<i>Sebastián Yradier</i></span><span class="len">4:36</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/largo.mp3"><span class="no">29</span><span class="piece">Largo, from Xerxes<i>George Frideric Handel</i></span><span class="len">4:30</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/melody-in-f.mp3"><span class="no">30</span><span class="piece">Melody in F<i>Anton Rubinstein</i></span><span class="len">3:40</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/mondaine.mp3"><span class="no">31</span><span class="piece">Mondaine<i>Auguste Bosc</i></span><span class="len">4:57</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/mosquitoes-parade.mp3"><span class="no">32</span><span class="piece">The Mosquitoes’ Parade<i>Howard Whitney</i></span><span class="len">2:22</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/orpheus-cancan.mp3"><span class="no">33</span><span class="piece">Galop, from Orphée aux enfers<i>Jacques Offenbach</i></span><span class="len">2:15</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/phryne.mp3"><span class="no">34</span><span class="piece">Phryné, waltz<i>Pedro de Zulueta, arranged by A. R. Fitzpatrick</i></span><span class="len">3:10</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/pilgrims-chorus.mp3"><span class="no">35</span><span class="piece">Pilgrims’ Chorus, from Tannhäuser<i>Richard Wagner</i></span><span class="len">2:47</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/poet-and-peasant.mp3"><span class="no">36</span><span class="piece">Overture to Poet and Peasant<i>Franz von Suppé</i></span><span class="len">8:28</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/pomp-and-circumstance-1.mp3"><span class="no">37</span><span class="piece">Pomp and Circumstance No. 1<i>Edward Elgar</i></span><span class="len">6:47</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/pomp-and-circumstance-2.mp3"><span class="no">38</span><span class="piece">Pomp and Circumstance No. 2<i>Edward Elgar</i></span><span class="len">4:56</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/pomp-and-circumstance-4.mp3"><span class="no">39</span><span class="piece">Pomp and Circumstance No. 4<i>Edward Elgar</i></span><span class="len">4:44</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/rakoczy-march.mp3"><span class="no">40</span><span class="piece">Rákóczy March<i>Franz Liszt</i></span><span class="len">6:02</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/red-pepper.mp3"><span class="no">41</span><span class="piece">Red Pepper, a rag<i>Henry Lodge</i></span><span class="len">3:12</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/rosenkavalier.mp3"><span class="no">42</span><span class="piece">Waltzes from Der Rosenkavalier<i>Richard Strauss</i></span><span class="len">9:16</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/saints-and-sinners.mp3"><span class="no">43</span><span class="piece">Saints and Sinners<i>Gordon Davson</i></span><span class="len">6:23</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/schubert-serenade.mp3"><span class="no">44</span><span class="piece">Serenade<i>Franz Schubert</i></span><span class="len">3:09</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/song-without-words.mp3"><span class="no">45</span><span class="piece">Song Without Words<i>Pyotr Ilyich Tchaikovsky</i></span><span class="len">2:40</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/spring-song.mp3"><span class="no">46</span><span class="piece">Spring Song<i>Felix Mendelssohn</i></span><span class="len">2:15</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/stars-and-stripes.mp3"><span class="no">47</span><span class="piece">The Stars and Stripes Forever<i>John Philip Sousa</i></span><span class="len">3:36</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/sylvia-pizzicati.mp3"><span class="no">48</span><span class="piece">Pizzicati, from Sylvia<i>Léo Delibes</i></span><span class="len">1:52</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/teddy-bears.mp3"><span class="no">49</span><span class="piece">The Teddy Bears’ Picnic<i>John W. Bratton</i></span><span class="len">3:29</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/wedding-dance.mp3"><span class="no">50</span><span class="piece">Wedding Dance, waltz<i>Paul Lincke</i></span><span class="len">10:41</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/whistler.mp3"><span class="no">51</span><span class="piece">The Whistler and His Dog<i>Arthur Pryor</i></span><span class="len">3:02</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/william-tell.mp3"><span class="no">52</span><span class="piece">Galop, from the overture to William Tell<i>Gioachino Rossini</i></span><span class="len">2:56</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/nearer-my-god-horbury.mp3"><span class="no">53</span><span class="piece">Nearer, My God, to Thee (Horbury)<i>John Bacchus Dykes</i></span><span class="len">1:40</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/nearer-my-god-bethany.mp3"><span class="no">54</span><span class="piece">Nearer, My God, to Thee (Bethany)<i>Lowell Mason</i></span><span class="len">2:46</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/lead-kindly-light.mp3"><span class="no">55</span><span class="piece">Lead, Kindly Light<i>John Bacchus Dykes</i></span><span class="len">1:41</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/abide-with-me.mp3"><span class="no">56</span><span class="piece">Abide with Me<i>William Henry Monk</i></span><span class="len">3:10</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/eternal-father.mp3"><span class="no">57</span><span class="piece">Eternal Father, Strong to Save<i>John Bacchus Dykes</i></span><span class="len">1:51</span></button></li>
+          </ol>
+          <h3>A piano alone</h3>
+          <ol start="58">
+            <li><button type="button" data-src="assets/foundering/band/nocturne.mp3"><span class="no">58</span><span class="piece">Nocturne in E flat<i>Frédéric Chopin</i></span><span class="len">3:54</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/ases-death.mp3"><span class="no">59</span><span class="piece">Åse’s Death, from Peer Gynt<i>Edvard Grieg</i></span><span class="len">4:04</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/bethena.mp3"><span class="no">60</span><span class="piece">Bethena, a concert waltz<i>Scott Joplin</i></span><span class="len">5:00</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/chopin-minute-waltz.mp3"><span class="no">61</span><span class="piece">Waltz in D flat, the Minute Waltz<i>Frédéric Chopin</i></span><span class="len">1:49</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/chopin-waltz-a-minor.mp3"><span class="no">62</span><span class="piece">Waltz in A minor<i>Frédéric Chopin</i></span><span class="len">2:12</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/chopin-nocturne-b-flat-minor.mp3"><span class="no">63</span><span class="piece">Nocturne in B flat minor<i>Frédéric Chopin</i></span><span class="len">4:57</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/chopin-prelude-b-minor.mp3"><span class="no">64</span><span class="piece">Prelude in B minor<i>Frédéric Chopin</i></span><span class="len">2:00</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/chopin-prelude-c-minor.mp3"><span class="no">65</span><span class="piece">Prelude in C minor<i>Frédéric Chopin</i></span><span class="len">1:41</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/chopin-prelude-e-minor.mp3"><span class="no">66</span><span class="piece">Prelude in E minor<i>Frédéric Chopin</i></span><span class="len">2:16</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/clair-de-lune.mp3"><span class="no">67</span><span class="piece">Clair de lune<i>Claude Debussy</i></span><span class="len">5:00</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/fur-elise.mp3"><span class="no">68</span><span class="piece">Für Elise<i>Ludwig van Beethoven</i></span><span class="len">2:52</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/the-entertainer.mp3"><span class="no">69</span><span class="piece">The Entertainer<i>Scott Joplin</i></span><span class="len">4:11</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/traumerei.mp3"><span class="no">70</span><span class="piece">Träumerei<i>Robert Schumann</i></span><span class="len">2:33</span></button></li>
+          </ol>
+          <h3>A guitar alone</h3>
+          <ol start="71">
+            <li><button type="button" data-src="assets/foundering/band/adelita-guitar.mp3"><span class="no">71</span><span class="piece">Adelita<i>Francisco Tárrega</i></span><span class="len">1:39</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/lagrima-guitar.mp3"><span class="no">72</span><span class="piece">Lágrima<i>Francisco Tárrega</i></span><span class="len">1:48</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/moonlight-guitar.mp3"><span class="no">73</span><span class="piece">Moonlight Sonata, first movement<i>Ludwig van Beethoven, set by Tárrega</i></span><span class="len">4:51</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/bach-prelude-guitar.mp3"><span class="no">74</span><span class="piece">Prelude for the lute<i>Johann Sebastian Bach</i></span><span class="len">1:48</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/carcassi-study-guitar.mp3"><span class="no">75</span><span class="piece">Study, op. 60 no. 3<i>Matteo Carcassi</i></span><span class="len">1:38</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/sor-study-guitar.mp3"><span class="no">76</span><span class="piece">Study in B minor<i>Fernando Sor</i></span><span class="len">3:12</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/greensleeves-guitar.mp3"><span class="no">77</span><span class="piece">Greensleeves<i>An old English tune</i></span><span class="len">1:41</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/last-rose-guitar.mp3"><span class="no">78</span><span class="piece">The Last Rose of Summer<i>An Irish air, set by Felix Horetzky</i></span><span class="len">1:29</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/nearer-my-god-guitar.mp3"><span class="no">79</span><span class="piece">Nearer, My God, to Thee<i>Lowell Mason</i></span><span class="len">2:03</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/spanish-fandango-guitar.mp3"><span class="no">80</span><span class="piece">Spanish Fandango<i>Henry Worrall</i></span><span class="len">2:07</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/spanish-romance-guitar.mp3"><span class="no">81</span><span class="piece">Spanish Romance<i>Nobody knows who wrote it</i></span><span class="len">2:51</span></button></li>
+          </ol>
+          <h3>A fiddle alone</h3>
+          <ol start="82">
+            <li><button type="button" data-src="assets/foundering/band/irish-jigs-fiddle.mp3"><span class="no">82</span><span class="piece">Irish jigs<i>From O’Neill’s Dance Music of Ireland</i></span><span class="len">3:34</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/irish-reels-fiddle.mp3"><span class="no">83</span><span class="piece">Irish reels<i>From O’Neill’s Dance Music of Ireland</i></span><span class="len">2:50</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/irish-hornpipes-fiddle.mp3"><span class="no">84</span><span class="piece">Irish hornpipes<i>From O’Neill’s Dance Music of Ireland</i></span><span class="len">3:50</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/irish-slip-jigs-fiddle.mp3"><span class="no">85</span><span class="piece">Irish slip jigs<i>From O’Neill’s Dance Music of Ireland</i></span><span class="len">3:20</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/scottish-reels-fiddle.mp3"><span class="no">86</span><span class="piece">Scottish reels<i>From Kerr’s Merry Melodies</i></span><span class="len">2:43</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/scottish-strathspeys-fiddle.mp3"><span class="no">87</span><span class="piece">Scottish strathspeys<i>From Kerr’s Merry Melodies</i></span><span class="len">2:46</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/songs-of-algiers-fiddle.mp3"><span class="no">88</span><span class="piece">Songs of Tunis and Algiers<i>Francisco Salvador-Daniel</i></span><span class="len">4:31</span></button></li>
+            <li><button type="button" data-src="assets/foundering/band/swedish-polskas-fiddle.mp3"><span class="no">89</span><span class="piece">Swedish polskas<i>Old tunes, one fiddle</i></span><span class="len">2:31</span></button></li>
+          </ol>
+        </div>
+        <details class="owed">
+          <summary>Whose scores were played from</summary>
+          <p>The recordings were made for the game. Four of the scores are lent on terms, and their makers are owed a name.</p>
+          <ul>
+            <li>Nocturne in E flat, op. 9 no. 2: score typeset by Renato Biolcati Rinaldi for the Mutopia Project, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+            <li>Nocturne in B flat minor, op. 9 no. 1: score typeset by Benjamin D. Esham for the Mutopia Project, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</li>
+            <li>Phryné, by Pedro de Zulueta: arranged by A. R. Fitzpatrick, White Star Line Music Project, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+            <li>Swedish polskas: typeset by Erik Sjölund for the Mutopia Project, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>; arranged for one fiddle.</li>
+          </ul>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -628,6 +728,7 @@
     rows.forEach(function (b) { b.removeAttribute('aria-current'); }); r.setAttribute('aria-current', 'true');
     $('now').textContent = p.firstChild.textContent; $('by').textContent = p.querySelector('i').textContent; $('end').textContent = r.querySelector('.len').textContent; $('at').textContent = '0:00'; $('seek').value = 0;
     a.src = r.dataset.src; if (play) start();
+    var k = $('book'), y = r.getBoundingClientRect().top - k.getBoundingClientRect().top; if (y < 48 || y + r.offsetHeight > k.clientHeight) k.scrollTop += n === 0 ? -k.scrollTop : y - k.clientHeight / 3;
     if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: $('now').textContent, artist: $('by').textContent, album: 'Foundering' });
   }
   function start() { var p = a.play(); if (p) p.catch(function () { show(); }); }
