@@ -166,8 +166,6 @@
   .card .name { font: 800 1.25rem/1.1 var(--display); }
   .card .desc { font-size: 0.9rem; margin-top: 0.45rem; flex: 1; }
   .card .tags { margin-top: 0.9rem; }
-  .wide .card-banner img { object-position: 50% 0; }
-  @media (min-width: 680px) { a.card.wide { grid-column: span 2; flex-direction: row; } .wide .card-banner { flex: 0 0 52%; aspect-ratio: auto; border-bottom: 0; border-right: 2px solid var(--ink); background: #000; } }
 
   /* footer */
   .foot { position: relative; margin-top: clamp(3.5rem, 8vw, 6rem); background: var(--band); color: var(--on-band); }
@@ -503,14 +501,25 @@
 
   <div class="projects">
 
-    <a class="card wide" href="ledge-light-games.html">
+    <a class="card" href="ledge-light-games.html">
       <span class="card-banner">
-        <img src="assets/ledge-light/lighthouse.png" alt="A white lighthouse on black rocks at night, its beam swung out to the right" loading="lazy" width="590" height="570">
+        <img src="assets/ledge-light/lighthouse.png" alt="A white lighthouse on black rocks at night, its beam swung out to the right" loading="lazy" width="590" height="570" style="object-position: 50% 0">
       </span>
       <span class="card-body">
         <span class="name">Ledge Light Games</span>
-        <span class="desc">My game studio. Foundering puts you aboard the Titanic on her last night, the whole ship at her true size. Chronicle of Conquest is a living campaign map for Warhammer stores and groups, where every battle shifts the ground.</span>
-        <span class="tags"><span class="tag">Godot 4</span><span class="tag">C#</span><span class="tag">Node.js</span><span class="tag">SQLite</span></span>
+        <span class="desc">My game studio. Foundering puts you aboard the Titanic on her last night, the whole ship at her true size. Walk her from end to end, then try to get off her.</span>
+        <span class="tags"><span class="tag">Godot 4</span><span class="tag">C#</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="https://bknie1.github.io/chronicle-of-conquest/">
+      <span class="card-banner">
+        <img src="assets/img/chronicle-of-conquest-hero.jpg" alt="A living campaign map for Chronicle of Conquest, coloured by faction influence across the Old World" loading="lazy" width="1000" height="994">
+      </span>
+      <span class="card-body">
+        <span class="name">Chronicle of Conquest</span>
+        <span class="desc">A living campaign map for your game store or gaming group: every battle reported shifts a faction's influence, and influence fades when nobody plays. Territory is never stored; it's recomputed from the log of confirmed games, which is how replay and decay work for free. The Old World, Age of Sigmar, Horus Heresy and 40k.</span>
+        <span class="tags"><span class="tag">Node.js</span><span class="tag">SQLite</span></span>
       </span>
     </a>
 
