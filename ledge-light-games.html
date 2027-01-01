@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledge Light Games</title>
+<meta name="description" content="Ledge Light Games makes Foundering and Chronicle of Conquest.">
+<meta property="og:title" content="Ledge Light Games">
+<meta property="og:description" content="The makers of Foundering and Chronicle of Conquest.">
+<meta property="og:image" content="https://bknie1.github.io/assets/ledge-light/card.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/ledge-light/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* Georgia is the studio's letter. Gelasio has the same widths, and is only fetched where there is no Georgia. */
+  :root { color-scheme: dark; --black: #000; --white: #f2f2f2; --soft: #a8a8a8; --line: #2e2e2e; --face: Georgia, Gelasio, serif; --gutter: clamp(1.15rem, 5vw, 4.5rem); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--white); font: 400 1.06rem/1.65 var(--face); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+
+  .top { position: relative; min-height: min(100vh, 58rem); min-height: min(100svh, 58rem); display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem var(--gutter) clamp(2.4rem, 7vh, 4.5rem); overflow: hidden; }
+  .top > * { position: relative; }
+  .top canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .top::after { content: ""; position: absolute; inset: auto 0 0; height: 20%; background: linear-gradient(transparent, var(--black)); pointer-events: none; }
+  .ways { display: flex; justify-content: space-between; align-items: center; z-index: 1; font-size: 0.95rem; }
+  .ways a, .ways button { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .ways button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .who { z-index: 1; }
+  h1 { margin: 0; }
+  h1 svg { display: block; width: min(100%, clamp(17rem, 44vw, 38rem)); height: auto; fill: #fff; }
+  .play { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; margin-top: clamp(1.5rem, 4vh, 2.4rem); padding: 0.55rem 1.25rem 0.55rem 1.05rem; border: 1px solid var(--white); background: var(--black); text-decoration: none; }
+  .play svg { width: 0.85rem; height: 0.95rem; fill: currentColor; }
+  .play:hover, .go:hover { background: var(--white); color: var(--black); }
+
+  main { padding: clamp(3rem, 8vw, 6.5rem) var(--gutter) clamp(2rem, 6vw, 5rem); display: grid; gap: clamp(3.5rem, 9vw, 7.5rem); max-width: 96rem; margin: 0 auto; }
+  .game { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.6rem clamp(1.8rem, 4.5vw, 4.5rem); align-items: center; }
+  .game .shot { display: block; background: #111; }
+  .game img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .game .shot:hover img { filter: brightness(1.12); }
+  h2 { margin: 0 0 1rem; font-weight: 400; font-size: clamp(1.45rem, 2.7vw, 2.3rem); line-height: 1.25; letter-spacing: 0.13em; text-transform: uppercase; }
+  .game p { margin: 0 0 1rem; max-width: 32rem; }
+  .game .plain { color: var(--soft); font-size: 0.95rem; }
+  .go { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 0.5rem; padding: 0.55rem 1.25rem; border: 1px solid var(--white); text-decoration: none; }
+
+  footer { max-width: 96rem; margin: 0 auto; padding: 1.6rem var(--gutter) 2.6rem; color: var(--soft); font-size: 0.92rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+
+  dialog { width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--white); overflow: hidden; }
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog::backdrop { background: #000; }
+  dialog video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  dialog button { position: absolute; top: 0.8rem; right: var(--gutter); z-index: 1; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+  @media (max-width: 831px) { .top::after { height: 44%; background: linear-gradient(transparent, var(--black) 44%); } }
+  @media (max-width: 52rem) { .game { grid-template-columns: minmax(0, 1fr); } h2 { letter-spacing: 0.08em; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <canvas id="light" aria-hidden="true"></canvas>
+  <div class="ways"><a href="./">&larr;&nbsp;bknie1</a><button type="button" id="still" hidden>Pause</button></div>
+  <div class="who">
+    <h1><svg viewBox="56 197 288 60" role="img" aria-label="Ledge Light Games"><path d="M76.32 214.99 75.82 222H57.41V220.82Q57.81 220.79 58.57 220.71Q59.32 220.62 59.62 220.49Q60.12 220.27 60.34 219.86Q60.57 219.44 60.57 218.8V201.93Q60.57 201.36 60.38 200.93Q60.18 200.5 59.62 200.24Q59.24 200.04 58.55 199.85Q57.86 199.65 57.41 199.62V198.44H67.36V199.62Q66.89 199.64 66.15 199.79Q65.41 199.94 65.08 200.05Q64.52 200.25 64.31 200.73Q64.1 201.21 64.1 201.76V217.58Q64.1 218.68 64.21 219.29Q64.32 219.89 64.72 220.22Q65.1 220.52 65.85 220.61Q66.61 220.71 67.97 220.71Q68.58 220.71 69.25 220.67Q69.91 220.64 70.51 220.54Q71.09 220.44 71.58 220.27Q72.07 220.09 72.3 219.83Q72.98 219.06 73.89 217.51Q74.79 215.96 75.14 214.99Z M103.54 215.06 103.09 222H83.53V220.82Q84.03 220.79 84.86 220.68Q85.69 220.57 85.94 220.46Q86.47 220.21 86.68 219.81Q86.89 219.41 86.89 218.8V201.86Q86.89 201.31 86.7 200.89Q86.52 200.47 85.94 200.2Q85.49 199.99 84.74 199.82Q83.98 199.65 83.53 199.62V198.44H101.76V204.12H100.52Q100.18 202.86 99.08 201.44Q97.98 200.02 96.98 199.89Q96.47 199.82 95.75 199.79Q95.04 199.75 94.12 199.75H90.42V209.12H93.08Q94.36 209.12 94.95 208.88Q95.54 208.64 95.98 208.07Q96.35 207.59 96.61 206.78Q96.86 205.98 96.95 205.27H98.19V214.48H96.95Q96.88 213.68 96.59 212.79Q96.3 211.91 95.98 211.51Q95.47 210.86 94.81 210.66Q94.16 210.46 93.08 210.46H90.42V217.53Q90.42 218.6 90.57 219.21Q90.72 219.83 91.15 220.14Q91.58 220.46 92.33 220.55Q93.08 220.64 94.46 220.64Q95 220.64 95.9 220.64Q96.8 220.64 97.41 220.57Q98.04 220.51 98.71 220.33Q99.39 220.16 99.67 219.86Q100.43 219.06 101.27 217.44Q102.11 215.82 102.34 215.06Z M134.31 210.36Q134.31 213.37 133.18 215.58Q132.05 217.78 130.24 219.19Q128.41 220.61 126.14 221.3Q123.86 222 121.44 222H111.68V220.82Q112.16 220.82 112.93 220.73Q113.7 220.64 113.95 220.52Q114.45 220.31 114.67 219.88Q114.9 219.46 114.9 218.86V201.86Q114.9 201.3 114.71 200.85Q114.52 200.4 113.95 200.14Q113.44 199.89 112.84 199.77Q112.24 199.65 111.81 199.62V198.44H122.1Q124.23 198.44 126.29 199.1Q128.35 199.75 129.87 200.87Q131.95 202.34 133.13 204.73Q134.31 207.12 134.31 210.36ZM130.24 210.35Q130.24 207.97 129.61 206.05Q128.98 204.14 127.77 202.71Q126.62 201.35 124.95 200.57Q123.28 199.79 121.24 199.79Q120.56 199.79 119.7 199.81Q118.85 199.84 118.43 199.85V217.97Q118.43 219.48 119.31 220.06Q120.19 220.64 122.02 220.64Q124.13 220.64 125.71 219.89Q127.28 219.14 128.26 217.82Q129.29 216.42 129.77 214.59Q130.24 212.75 130.24 210.35Z M165.81 212.59Q165.41 212.64 164.73 212.74Q164.06 212.85 163.65 213.05Q163.15 213.3 162.94 213.76Q162.73 214.21 162.73 214.83V216.65Q162.73 218.65 162.76 219.34Q162.78 220.04 162.82 220.49Q160.61 221.49 158.42 222.02Q156.23 222.55 154.12 222.55Q151.86 222.55 149.77 221.7Q147.68 220.85 146.12 219.29Q144.54 217.72 143.61 215.46Q142.68 213.2 142.68 210.41Q142.68 207.72 143.57 205.42Q144.46 203.12 146.08 201.43Q147.66 199.77 149.84 198.85Q152.03 197.93 154.52 197.93Q156.51 197.93 157.99 198.41Q159.46 198.89 160.59 199.57L161.27 198.44H162.6L162.75 206.68H161.39Q161.04 205.32 160.53 204Q160.01 202.68 159.2 201.63Q158.38 200.58 157.21 199.96Q156.04 199.34 154.42 199.34Q152.64 199.34 151.25 200.06Q149.85 200.78 148.82 202.21Q147.81 203.59 147.26 205.65Q146.71 207.71 146.71 210.25Q146.71 212.49 147.25 214.47Q147.79 216.46 148.82 217.9Q149.85 219.38 151.4 220.22Q152.94 221.07 154.9 221.07Q156.36 221.07 157.56 220.62Q158.77 220.17 159.26 219.68Q159.4 218.81 159.41 217.93Q159.41 217.05 159.41 216.44V215.14Q159.41 214.45 159.22 213.91Q159.03 213.37 158.43 213.12Q157.89 212.87 156.95 212.74Q156.01 212.62 155.48 212.59V211.38H165.81Z M193.27 215.06 192.82 222H173.27V220.82Q173.76 220.79 174.59 220.68Q175.42 220.57 175.67 220.46Q176.2 220.21 176.41 219.81Q176.62 219.41 176.62 218.8V201.86Q176.62 201.31 176.44 200.89Q176.25 200.47 175.67 200.2Q175.22 199.99 174.47 199.82Q173.71 199.65 173.27 199.62V198.44H191.49V204.12H190.25Q189.92 202.86 188.81 201.44Q187.71 200.02 186.71 199.89Q186.2 199.82 185.48 199.79Q184.77 199.75 183.86 199.75H180.16V209.12H182.81Q184.09 209.12 184.68 208.88Q185.27 208.64 185.72 208.07Q186.08 207.59 186.34 206.78Q186.6 205.98 186.68 205.27H187.92V214.48H186.68Q186.61 213.68 186.32 212.79Q186.03 211.91 185.72 211.51Q185.2 210.86 184.55 210.66Q183.89 210.46 182.81 210.46H180.16V217.53Q180.16 218.6 180.3 219.21Q180.45 219.83 180.89 220.14Q181.32 220.46 182.06 220.55Q182.81 220.64 184.19 220.64Q184.74 220.64 185.63 220.64Q186.53 220.64 187.14 220.57Q187.78 220.51 188.45 220.33Q189.12 220.16 189.4 219.86Q190.17 219.06 191 217.44Q191.84 215.82 192.08 215.06Z  M234.39 214.99 233.89 222H215.48V220.82Q215.88 220.79 216.63 220.71Q217.39 220.62 217.69 220.49Q218.18 220.27 218.41 219.86Q218.63 219.44 218.63 218.8V201.93Q218.63 201.36 218.44 200.93Q218.25 200.5 217.69 200.24Q217.3 200.04 216.62 199.85Q215.93 199.65 215.48 199.62V198.44H225.42V199.62Q224.96 199.64 224.22 199.79Q223.48 199.94 223.15 200.05Q222.58 200.25 222.38 200.73Q222.17 201.21 222.17 201.76V217.58Q222.17 218.68 222.28 219.29Q222.38 219.89 222.78 220.22Q223.17 220.52 223.92 220.61Q224.68 220.71 226.04 220.71Q226.65 220.71 227.32 220.67Q227.98 220.64 228.58 220.54Q229.16 220.44 229.65 220.27Q230.14 220.09 230.37 219.83Q231.05 219.06 231.96 217.51Q232.86 215.96 233.21 214.99Z M252.09 222H241.48V220.82Q241.93 220.79 242.78 220.72Q243.62 220.66 243.97 220.52Q244.52 220.31 244.77 219.93Q245.02 219.56 245.02 218.9V201.83Q245.02 201.25 244.84 200.86Q244.65 200.47 243.97 200.2Q243.48 200 242.72 199.83Q241.96 199.65 241.48 199.62V198.44H252.09V199.62Q251.58 199.64 250.86 199.75Q250.15 199.85 249.62 200.02Q248.99 200.22 248.77 200.67Q248.56 201.12 248.56 201.66V218.71Q248.56 219.26 248.8 219.68Q249.04 220.11 249.62 220.36Q249.97 220.49 250.75 220.65Q251.54 220.8 252.09 220.82Z M283.64 212.59Q283.24 212.64 282.57 212.74Q281.9 212.85 281.48 213.05Q280.98 213.3 280.78 213.76Q280.57 214.21 280.57 214.83V216.65Q280.57 218.65 280.59 219.34Q280.62 220.04 280.65 220.49Q278.44 221.49 276.25 222.02Q274.06 222.55 271.95 222.55Q269.69 222.55 267.6 221.7Q265.51 220.85 263.95 219.29Q262.37 217.72 261.44 215.46Q260.51 213.2 260.51 210.41Q260.51 207.72 261.4 205.42Q262.29 203.12 263.92 201.43Q265.49 199.77 267.68 198.85Q269.86 197.93 272.35 197.93Q274.34 197.93 275.82 198.41Q277.3 198.89 278.43 199.57L279.11 198.44H280.44L280.59 206.68H279.22Q278.88 205.32 278.36 204Q277.85 202.68 277.03 201.63Q276.22 200.58 275.05 199.96Q273.88 199.34 272.25 199.34Q270.48 199.34 269.08 200.06Q267.69 200.78 266.66 202.21Q265.64 203.59 265.1 205.65Q264.55 207.71 264.55 210.25Q264.55 212.49 265.09 214.47Q265.63 216.46 266.66 217.9Q267.69 219.38 269.23 220.22Q270.77 221.07 272.73 221.07Q274.19 221.07 275.4 220.62Q276.6 220.17 277.1 219.68Q277.23 218.81 277.24 217.93Q277.25 217.05 277.25 216.44V215.14Q277.25 214.45 277.06 213.91Q276.87 213.37 276.27 213.12Q275.72 212.87 274.78 212.74Q273.85 212.62 273.31 212.59V211.38H283.64Z M315.69 222H305.91V220.82Q306.31 220.79 307.06 220.72Q307.82 220.66 308.1 220.52Q308.6 220.32 308.83 219.92Q309.06 219.51 309.06 218.86V210.48H297.99V218.68Q297.99 219.26 298.18 219.66Q298.37 220.06 298.94 220.36Q299.22 220.51 299.94 220.66Q300.66 220.8 301.08 220.82V222H291.3V220.82Q291.7 220.79 292.45 220.72Q293.21 220.66 293.49 220.52Q293.99 220.32 294.22 219.92Q294.45 219.51 294.45 218.86V201.86Q294.45 201.33 294.24 200.89Q294.02 200.45 293.49 200.2Q293.04 199.99 292.4 199.82Q291.76 199.65 291.3 199.62V198.44H301.08V199.62Q300.61 199.64 299.94 199.77Q299.27 199.9 298.94 200.02Q298.37 200.22 298.18 200.68Q297.99 201.15 297.99 201.7V209H309.06V201.86Q309.06 201.33 308.85 200.89Q308.63 200.45 308.1 200.2Q307.65 199.99 307.01 199.82Q306.37 199.65 305.91 199.62V198.44H315.69V199.62Q315.22 199.64 314.55 199.77Q313.88 199.9 313.55 200.02Q312.98 200.22 312.79 200.68Q312.6 201.15 312.6 201.7V218.68Q312.6 219.26 312.79 219.66Q312.98 220.06 313.55 220.36Q313.83 220.51 314.55 220.66Q315.27 220.8 315.69 220.82Z M343.95 204.83H342.8Q342.65 204.24 342.26 203.41Q341.87 202.59 341.39 201.86Q340.89 201.1 340.31 200.53Q339.72 199.95 339.17 199.87Q338.65 199.8 337.87 199.77Q337.09 199.74 336.43 199.74H335.47V218.58Q335.47 219.13 335.7 219.58Q335.93 220.04 336.51 220.29Q336.81 220.41 337.77 220.61Q338.72 220.8 339.25 220.82V222H328.13V220.82Q328.59 220.79 329.55 220.69Q330.5 220.59 330.87 220.44Q331.42 220.22 331.67 219.82Q331.93 219.41 331.93 218.73V199.74H330.97Q330.45 199.74 329.69 199.76Q328.92 199.79 328.23 199.87Q327.68 199.94 327.09 200.53Q326.5 201.12 326 201.86Q325.5 202.61 325.12 203.45Q324.74 204.29 324.59 204.83H323.43V198.44H343.95Z"/><path d="M169.44 251.85Q169.27 251.87 168.97 251.92Q168.67 251.96 168.49 252.05Q168.27 252.16 168.18 252.36Q168.09 252.56 168.09 252.84V253.64Q168.09 254.52 168.1 254.83Q168.11 255.14 168.12 255.33Q167.15 255.77 166.18 256.01Q165.22 256.24 164.29 256.24Q163.29 256.24 162.37 255.87Q161.44 255.49 160.76 254.81Q160.06 254.11 159.65 253.11Q159.24 252.12 159.24 250.89Q159.24 249.7 159.63 248.69Q160.02 247.67 160.74 246.93Q161.44 246.19 162.4 245.79Q163.36 245.38 164.46 245.38Q165.34 245.38 165.99 245.59Q166.64 245.8 167.14 246.1L167.44 245.61H168.03L168.09 249.24H167.49Q167.34 248.64 167.11 248.06Q166.89 247.47 166.53 247.01Q166.17 246.55 165.65 246.28Q165.14 246 164.42 246Q163.63 246 163.02 246.32Q162.4 246.64 161.95 247.27Q161.5 247.88 161.26 248.79Q161.02 249.69 161.02 250.81Q161.02 251.8 161.26 252.68Q161.5 253.55 161.95 254.19Q162.4 254.84 163.08 255.22Q163.77 255.59 164.63 255.59Q165.27 255.59 165.81 255.39Q166.34 255.19 166.56 254.97Q166.61 254.59 166.62 254.21Q166.62 253.82 166.62 253.55V252.98Q166.62 252.67 166.54 252.43Q166.45 252.19 166.19 252.08Q165.95 251.97 165.53 251.92Q165.12 251.86 164.89 251.85V251.31H169.44Z M187.35 256H183.02V255.48Q183.59 255.44 183.97 255.33Q184.35 255.22 184.35 255.06Q184.35 255 184.33 254.9Q184.32 254.81 184.29 254.73L183.43 252.4H179.79Q179.58 252.92 179.45 253.3Q179.32 253.68 179.22 254Q179.13 254.32 179.09 254.51Q179.05 254.71 179.05 254.84Q179.05 255.13 179.52 255.29Q179.98 255.45 180.56 255.48V256H176.64V255.48Q176.83 255.47 177.12 255.4Q177.41 255.33 177.59 255.21Q177.88 255.01 178.04 254.8Q178.2 254.58 178.36 254.2Q179.14 252.24 180.09 249.8Q181.03 247.36 181.77 245.46H182.36L185.82 254.43Q185.93 254.71 186.07 254.89Q186.21 255.06 186.46 255.23Q186.63 255.33 186.9 255.4Q187.17 255.47 187.35 255.48ZM183.16 251.75 181.59 247.72 180.04 251.75Z M207.64 256H203.04V255.48Q203.29 255.47 203.68 255.43Q204.08 255.38 204.22 255.3Q204.45 255.17 204.56 254.99Q204.66 254.81 204.66 254.54V246.98H204.55L201.01 255.83H200.64L197.26 246.79H197.17V253Q197.17 253.9 197.28 254.37Q197.4 254.84 197.63 255.04Q197.79 255.19 198.3 255.33Q198.8 255.47 198.96 255.48V256H194.76V255.48Q195.09 255.45 195.45 255.37Q195.81 255.29 196.01 255.13Q196.27 254.92 196.36 254.5Q196.46 254.07 196.46 253.08V247.76Q196.46 247.3 196.35 247.01Q196.24 246.71 196.03 246.53Q195.81 246.33 195.48 246.24Q195.15 246.14 194.83 246.13V245.61H198.37L201.34 253.4L203.89 246.88Q204.02 246.52 204.12 246.13Q204.22 245.74 204.23 245.61H207.62V246.13Q207.42 246.13 207.1 246.19Q206.78 246.25 206.63 246.3Q206.38 246.39 206.3 246.6Q206.21 246.8 206.21 247.04V254.54Q206.21 254.79 206.3 254.97Q206.38 255.14 206.63 255.27Q206.76 255.35 207.1 255.41Q207.44 255.47 207.64 255.48Z M225.17 252.94 224.97 256H216.35V255.48Q216.57 255.47 216.93 255.42Q217.3 255.37 217.41 255.32Q217.64 255.21 217.73 255.03Q217.83 254.86 217.83 254.59V247.12Q217.83 246.87 217.75 246.69Q217.66 246.5 217.41 246.38Q217.21 246.29 216.88 246.21Q216.54 246.14 216.35 246.13V245.61H224.39V248.11H223.84Q223.69 247.56 223.21 246.93Q222.72 246.3 222.28 246.24Q222.05 246.21 221.74 246.2Q221.42 246.19 221.02 246.19H219.39V250.32H220.56Q221.12 250.32 221.38 250.21Q221.64 250.1 221.84 249.85Q222 249.64 222.11 249.29Q222.23 248.93 222.26 248.62H222.81V252.68H222.26Q222.24 252.33 222.11 251.94Q221.98 251.55 221.84 251.37Q221.61 251.09 221.32 251Q221.03 250.91 220.56 250.91H219.39V254.03Q219.39 254.5 219.45 254.77Q219.52 255.04 219.71 255.18Q219.9 255.32 220.23 255.36Q220.56 255.4 221.17 255.4Q221.41 255.4 221.8 255.4Q222.2 255.4 222.47 255.37Q222.75 255.34 223.04 255.26Q223.34 255.19 223.47 255.06Q223.8 254.7 224.17 253.99Q224.54 253.28 224.64 252.94Z M240.1 251.23Q240.43 251.6 240.59 252.03Q240.75 252.47 240.75 253.05Q240.75 254.43 239.73 255.32Q238.71 256.21 237.2 256.21Q236.51 256.21 235.81 256Q235.11 255.78 234.61 255.47L234.29 256.01H233.71L233.6 252.45H234.2Q234.38 253.11 234.63 253.64Q234.87 254.17 235.27 254.63Q235.66 255.06 236.16 255.32Q236.67 255.58 237.35 255.58Q237.85 255.58 238.23 255.44Q238.61 255.31 238.84 255.07Q239.08 254.83 239.19 254.5Q239.3 254.18 239.3 253.75Q239.3 253.13 238.95 252.59Q238.6 252.05 237.9 251.77Q237.43 251.58 236.81 251.35Q236.2 251.12 235.75 250.92Q234.87 250.52 234.38 249.88Q233.9 249.24 233.9 248.21Q233.9 247.61 234.14 247.1Q234.38 246.59 234.83 246.19Q235.25 245.8 235.83 245.59Q236.41 245.37 237.04 245.37Q237.76 245.37 238.33 245.59Q238.89 245.81 239.36 246.1L239.66 245.61H240.25L240.31 249.06H239.71Q239.55 248.46 239.35 247.92Q239.15 247.38 238.83 246.94Q238.51 246.52 238.06 246.26Q237.6 246.01 236.94 246.01Q236.25 246.01 235.76 246.46Q235.27 246.9 235.27 247.55Q235.27 248.22 235.58 248.66Q235.9 249.11 236.5 249.39Q237.03 249.65 237.55 249.84Q238.07 250.02 238.55 250.24Q238.99 250.43 239.39 250.67Q239.8 250.91 240.1 251.23Z"/></svg></h1>
+    <a class="play" id="play" href="assets/ledge-light/opening.mp4"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1v18l16-9z"/></svg>Play the opening, with sound</a>
+  </div>
+</header>
+
+<main>
+  <article class="game">
+    <a class="shot" href="foundering.html" tabindex="-1" aria-hidden="true"><img src="assets/foundering/half-past-one.jpg" width="1600" height="900" alt=""></a>
+    <div>
+      <h2>Foundering</h2>
+      <p>Walk the RMS Titanic from end to end on the evening of 14 April 1912. Then try to get off her that night, alone or with friends.</p>
+      <p class="plain">In beta, for Windows.</p>
+      <a class="go" href="foundering.html">See Foundering</a>
+    </div>
+  </article>
+
+  <article class="game">
+    <a class="shot" href="https://bknie1.github.io/chronicle-of-conquest/" tabindex="-1" aria-hidden="true"><img src="assets/img/chronicle-of-conquest-hero.jpg" width="1000" height="994" loading="lazy" alt=""></a>
+    <div>
+      <h2>Chronicle of Conquest</h2>
+      <p>A campaign map for your game store or gaming group. Win a battle on the table and your faction gains ground on the map. Stop playing and you lose it again.</p>
+      <p>It covers The Old World, Age of Sigmar, the Horus Heresy, Warhammer 40,000 and more, and you can play a whole season back from the first game.</p>
+      <p class="plain">In your browser. An unofficial fan project: Warhammer belongs to Games Workshop, who have no part in it.</p>
+      <a class="go" href="https://bknie1.github.io/chronicle-of-conquest/">Open the map</a>
+    </div>
+  </article>
+</main>
+
+<footer><span>&copy; 2027 Ledge Light Games. All rights reserved.</span><a href="./">&larr;&nbsp;bknie1</a></footer>
+
+<dialog id="film" aria-label="The opening of Ledge Light Games"><button type="button" id="shut">Close</button><video id="reel" playsinline preload="none"></video></dialog>
+
+<script>
+(function () {
+  // The film. Without this script, or in a browser without dialogs, the link still opens it.
+  var box = document.getElementById('film'), reel = document.getElementById('reel'), play = document.getElementById('play');
+  if (!box.showModal) return;
+  play.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (!reel.src) reel.src = play.href;
+    box.showModal(); reel.currentTime = 0; var p = reel.play(); if (p) p.catch(function () { reel.controls = true; });
+  });
+  document.getElementById('shut').addEventListener('click', function () { box.close(); });
+  reel.addEventListener('ended', function () { box.close(); });
+  box.addEventListener('close', function () { reel.pause(); });
+})();
+
+(function () {
+  // The lighthouse, drawn small and in the film's own seven greys, and blown up. The light is worked out dot by dot.
+  // Whoever is in the lamp room comes and goes only while it is turned away.
+  var cv = document.getElementById('light'), cx = cv.getContext('2d'), top = cv.parentNode, still = document.getElementById('still');
+  var GREY = [0, 40, 80, 120, 160, 201, 242], BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], INK = GREY.map(function (g) { return (255 << 24 | g << 16 | g << 8 | g) >>> 0; });
+  var TURN = 7, ROOM = [0, 0, 1, 0, 0, 3, 0, 0, 0, 6], STAND = [160, 155, 165, 157, 163, 153];
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), at = TURN * 0.29, last = 0, seen = true, halted = calm.matches, asked = 0;
+  var W = 0, H = 0, ox = 0, oy = 0, rest, out, ink, tower = new Image(), dots = null;
+
+  tower.onload = function () {
+    var c = document.createElement('canvas'); c.width = 320; c.height = 180; var x = c.getContext('2d'); x.drawImage(tower, 0, 0);
+    try { dots = x.getImageData(0, 0, 320, 180).data; } catch (e) { return; }
+    still.hidden = calm.matches; size(); run();
+  };
+  tower.src = 'data:image/png;base64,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';
+
+  function size() {
+    if (!dots) return;
+    var w = top.clientWidth, h = top.clientHeight, slim = w < 832, k = slim ? 3 : Math.max(3, Math.round(h / 190));
+    W = Math.ceil(w / k); H = Math.ceil(h / k); cv.width = W; cv.height = H; cv.style.width = W * k + 'px'; cv.style.height = H * k + 'px';
+    ox = Math.round(W * (slim ? 0.5 : 0.7)) - 160; oy = Math.round(slim ? H * 0.76 : H) - 180;
+    rest = new Uint8Array(W * H); out = cx.createImageData(W, H); ink = new Uint32Array(out.data.buffer);
+    for (var y = 0; y < 180; y++) for (var x = 0; x < 320; x++) {
+      var X = x + ox, Y = y + oy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+      rest[Y * W + X] = GREY.indexOf(dots[(y * 320 + x) * 4]) | 0;
+    }
+    draw();
+  }
+  function put(x, y, g) { x += ox; y += oy; if (x >= 0 && y >= 0 && x < W && y < H) ink[y * W + x] = INK[g]; }
+  function draw() {
+    var a = at / TURN * 2 * Math.PI, side = Math.sin(a), near = Math.cos(a), s = side < 0 ? -1 : 1, far = Math.abs(side);
+    var lit = Math.max(0, Math.min(1, (near - 0.72) * 8)), strong = Math.max(0, Math.min(1, (far - 0.12) * 4)) * 0.84;
+    var long = near > 0 ? 900 : 46 + 620 * Math.pow(far, 6), lx = 160 + ox, ly = 48 + oy, x, y, i;
+    for (y = 0, i = 0; y < H; y++) for (x = 0; x < W; x++, i++) {
+      var g = rest[i], dx = x - lx, dy = y - ly, t = s * dx - 7, v = 0;
+      if (t > 0 && strong) {
+        var off = Math.abs(dy + t * 0.2 * near) / (2.2 + t * (0.085 + 0.045 * near));
+        if (off < 1) v = strong * Math.pow(Math.max(0, 1 - t / long), 0.8) * (1 - off * off * 0.45);
+      }
+      var d = Math.sqrt(dx * dx + dy * dy); v += Math.max(0, 1 - d / 62) * 0.07 + lit * Math.max(0, 1 - d / 150) * 0.11;
+      if (v > 0) { var f = Math.min(5.5, v * 6), b = f | 0; if (f - b > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16) b++; if (b > g) g = b; }
+      ink[i] = INK[g];
+    }
+    var glow = Math.max(lit, near > 0.2 ? 0.45 : 0.12);
+    for (y = 41; y < 55; y++) for (x = 153; x < 167; x++) {
+      var q = glow * 6, n = q | 0; if (q - n > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16) n++;
+      put(x, y, y === 41 ? 1 : n);
+    }
+    var many = ROOM[Math.floor((at / TURN + 0.5)) % ROOM.length];
+    for (i = 0; i < many; i++) { var m = STAND[i], down = i % 3; for (y = 44 + down; y < 55; y++) for (x = m - 2; x < m + 2; x++) if (x >= 153 && x < 167 && (y > 46 + down || (y < 46 + down && x > m - 2 && x < m + 1) || (y === 46 + down && x === m))) put(x, y, 0); }
+    for (y = 42; y < 55; y++) { put(156, y, 1); put(163, y, 1); }
+    cx.putImageData(out, 0, 0);
+  }
+  function step(now) {
+    asked = 0; if (halted || !seen || document.hidden) return;
+    if (now - last > 62) { at += Math.min(0.12, (now - last) / 1000); last = now; draw(); }
+    run();
+  }
+  function run() { if (!asked && dots && !halted && seen && !document.hidden) asked = requestAnimationFrame(step); }
+  still.addEventListener('click', function () { halted = !halted; still.textContent = halted ? 'Play' : 'Pause'; run(); });
+  calm.addEventListener('change', function () { halted = calm.matches; still.hidden = calm.matches; still.textContent = 'Pause'; run(); });
+  document.addEventListener('visibilitychange', run);
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe(top);
+  new ResizeObserver(size).observe(top);
+})();
+</script>
+</body>
+</html>

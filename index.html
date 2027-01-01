@@ -166,6 +166,8 @@
   .card .name { font: 800 1.25rem/1.1 var(--display); }
   .card .desc { font-size: 0.9rem; margin-top: 0.45rem; flex: 1; }
   .card .tags { margin-top: 0.9rem; }
+  .wide .card-banner img { object-position: 50% 0; }
+  @media (min-width: 680px) { a.card.wide { grid-column: span 2; flex-direction: row; } .wide .card-banner { flex: 0 0 52%; aspect-ratio: auto; border-bottom: 0; border-right: 2px solid var(--ink); background: #000; } }
 
   /* footer */
   .foot { position: relative; margin-top: clamp(3.5rem, 8vw, 6rem); background: var(--band); color: var(--on-band); }
@@ -501,45 +503,14 @@
 
   <div class="projects">
 
-    <a class="card" href="foundering.html">
+    <a class="card wide" href="ledge-light-games.html">
       <span class="card-banner">
-        <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-section of a listing ship hull with three decks, the lowest one flooded">
-          <polygon points="24,106 296,84 296,140 24,140" fill="var(--hot)"/>
-          <g fill="none" stroke="var(--ink)">
-            <rect x="24" y="30" width="272" height="110" stroke-width="2.5"/>
-            <path d="M24 66h272M24 103h272" stroke-width="2"/>
-            <path d="M115 30v110M206 30v110" stroke-width="1" stroke-dasharray="2 5"/>
-          </g>
-          <g fill="var(--ink)">
-            <circle cx="50" cy="48" r="6"/><circle cx="90" cy="48" r="6"/><circle cx="140" cy="48" r="6"/>
-            <circle cx="180" cy="48" r="6"/><circle cx="231" cy="48" r="6"/><circle cx="271" cy="48" r="6"/>
-          </g>
-          <g fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2">
-            <circle cx="50" cy="84" r="5"/><circle cx="90" cy="84" r="5"/><circle cx="140" cy="84" r="5"/>
-            <circle cx="180" cy="84" r="5"/><circle cx="231" cy="84" r="5"/><circle cx="271" cy="84" r="5"/>
-          </g>
-          <g fill="var(--on-hot)">
-            <circle cx="50" cy="122" r="6"/><circle cx="90" cy="122" r="6"/><circle cx="140" cy="122" r="6"/>
-            <circle cx="180" cy="122" r="6"/><circle cx="231" cy="122" r="6"/><circle cx="271" cy="122" r="6"/>
-          </g>
-          <text x="296" y="21" text-anchor="end" class="fig-small">453 ROOMS / DECK C FLOODED</text>
-        </svg>
+        <img src="assets/ledge-light/lighthouse.png" alt="A white lighthouse on black rocks at night, its beam swung out to the right" loading="lazy" width="590" height="570">
       </span>
       <span class="card-body">
-        <span class="name">Foundering</span>
-        <span class="desc">A survival-horror roguelite escape from a sinking ocean liner: a real flooding sim, a wired ship of power circuits, eight classes, seven storytellers, and branching, seeded ships across 453 modeled rooms.</span>
-        <span class="tags"><span class="tag">Godot 4</span><span class="tag">C#</span></span>
-      </span>
-    </a>
-
-    <a class="card" href="https://bknie1.github.io/chronicle-of-conquest/">
-      <span class="card-banner">
-        <img src="assets/img/chronicle-of-conquest-hero.jpg" alt="A living campaign map for Chronicle of Conquest, coloured by faction influence across the Old World" loading="lazy" width="1000" height="994">
-      </span>
-      <span class="card-body">
-        <span class="name">Chronicle of Conquest</span>
-        <span class="desc">A living campaign map for your game store or gaming group: every battle reported shifts a faction's influence, and influence fades when nobody plays. Territory is never stored; it's recomputed from the log of confirmed games, which is how replay and decay work for free. The Old World, Age of Sigmar, Horus Heresy and 40k.</span>
-        <span class="tags"><span class="tag">Node.js</span><span class="tag">SQLite</span></span>
+        <span class="name">Ledge Light Games</span>
+        <span class="desc">My game studio. Foundering puts you aboard the Titanic on her last night, the whole ship at her true size. Chronicle of Conquest is a living campaign map for Warhammer stores and groups, where every battle shifts the ground.</span>
+        <span class="tags"><span class="tag">Godot 4</span><span class="tag">C#</span><span class="tag">Node.js</span><span class="tag">SQLite</span></span>
       </span>
     </a>
 
